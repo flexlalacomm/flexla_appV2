@@ -1,49 +1,41 @@
 /* ============================================================
    FLEXLA — LAYOUT
-   Coquille "device" (cadre téléphone) + chrome d'app (header, nav).
-   Partagé par toutes les pages de l'app.
+   Vraie app responsive (mobile-first), s'adapte PC ↔ téléphone.
+   Pas de cadre "maquette" : plein écran sur mobile, colonne centrée sur desktop.
    ============================================================ */
 
-/* Fond de scène (desktop) */
 body {
-  background: #0a0a0a;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 16px;
+  background: #000;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; justify-content: center;
 }
 
-/* Cadre téléphone */
+/* Colonne d'application (≤480px, centrée sur grand écran) */
 .phone {
-  background: #000;
-  border: 1px solid #1f1f1f;
-  border-radius: 42px;
-  padding: 14px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, .55);
-  width: 412px;
-  max-width: 100%;
+  width: 100%; max-width: 480px;
+  height: 100vh; height: 100dvh;
+  display: flex;
 }
 .screen {
-  position: relative;
-  height: 840px;
-  max-height: calc(100vh - 80px);
-  border-radius: 30px;
-  overflow: hidden;
-  background: #000;
-  display: flex;
-  flex-direction: column;
+  width: 100%; height: 100%;
+  position: relative; overflow: hidden; background: #000;
+  display: flex; flex-direction: column;
 }
-.notch {
-  width: 120px; height: 5px;
-  background: #1c1c1c; border-radius: 3px;
-  margin: 12px auto 2px; flex-shrink: 0;
-}
+.notch { display: none; }
 
 /* Zone de contenu (scrollable) */
-.content { flex: 1; overflow-y: auto; padding: 26px 20px 96px; }
+.content {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: calc(env(safe-area-inset-top) + 28px) 22px 96px;
+}
 .content.center { display: flex; align-items: center; justify-content: center; padding: 24px var(--pad-container); }
-.content.flush { padding-bottom: 30px; } /* pages sans nav bar */
+.content.flush { padding-bottom: 32px; }
+
+/* Liseré latéral discret sur desktop (sépare la colonne du fond) */
+@media (min-width: 481px) {
+  body { background: #0a0a0a; }
+  .phone { border-left: 1px solid var(--border-card); border-right: 1px solid var(--border-card); }
+}
 
 /* Header de rubrique */
 .header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
@@ -59,11 +51,11 @@ body {
 .header-title { font-family: var(--font-title); font-size: 26px; font-weight: 400; letter-spacing: .3px; }
 .intro { font-size: 13px; color: var(--text-meta); line-height: 1.5; margin: 14px 0 24px; }
 
-/* Barre de navigation (ancrée dans le cadre) */
+/* Barre de navigation (ancrée en bas de l'écran) */
 .navbar {
   position: absolute; bottom: 0; left: 0; right: 0;
   background: var(--bg-navbar); border-top: 1px solid var(--border-card);
-  padding: 10px 0 20px;
+  padding: 10px 0 calc(env(safe-area-inset-bottom) + 14px);
   display: flex; justify-content: space-around; align-items: center;
 }
 .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 0 4px; }
@@ -71,13 +63,3 @@ body {
 .nav-item span { font-size: 9px; letter-spacing: .3px; color: var(--text-disabled); }
 .nav-item.active svg { stroke: var(--accent); }
 .nav-item.active span { color: var(--accent); }
-
-/* ------------------------------------------------------------
-   Responsive : desktop = "device", mobile = vraie app plein écran
-   ------------------------------------------------------------ */
-@media (max-width: 600px) {
-  body { padding: 0; background: #000; }
-  .phone { width: 100%; max-width: 100%; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
-  .screen { height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
-  .notch { display: none; }
-}

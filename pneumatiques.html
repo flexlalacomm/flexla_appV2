@@ -15,7 +15,6 @@
 <body data-protected>
 
 <div class="phone"><div class="screen">
-  <div class="notch"></div>
   <div class="content flush">
 
     <!-- ÉCRAN 1 — État des pneus -->
@@ -48,7 +47,7 @@
       <div class="note">Vous serez guidé pour photographier les pneus et signer la demande.</div>
     </div>
 
-    <!-- ÉCRAN 2 — Formulaire de demande -->
+    <!-- ÉCRAN 2 — Formulaire de demande (vrai envoi avec pièces jointes) -->
     <div class="step" id="step-form">
       <div class="header">
         <div class="back-btn" id="back-form" data-noback><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
@@ -56,50 +55,65 @@
       </div>
       <div class="intro">Photographiez chaque pneu et son témoin d'usure, puis signez pour envoyer la demande à Flexla.</div>
 
-      <div class="section-label">Photos · 4 pneus</div>
-      <div class="photos">
-        <div class="pneu-group">
-          <div class="pneu-group-label">Avant gauche</div>
-          <div class="photos-row">
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
-          </div>
-        </div>
-        <div class="pneu-group">
-          <div class="pneu-group-label">Avant droit</div>
-          <div class="photos-row">
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
-          </div>
-        </div>
-        <div class="pneu-group">
-          <div class="pneu-group-label">Arrière droit</div>
-          <div class="photos-row">
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
-          </div>
-        </div>
-        <div class="pneu-group">
-          <div class="pneu-group-label">Arrière gauche</div>
-          <div class="photos-row">
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Pneu</span></div>
-            <div class="photo-zone"><div class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="photo-label">Témoin d'usure</span></div>
-          </div>
-        </div>
-      </div>
+      <form id="pneu-form" action="https://formsubmit.co/lacomm@goflexla.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Demande de changement de pneumatiques">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="pneu-next" value="">
+        <input type="hidden" name="Type" value="Demande de changement de pneumatiques">
+        <input type="hidden" name="Véhicule" value="Model 3 · AB-123-CD">
+        <input type="hidden" name="Kilométrage" value="163 144 km">
+        <input type="hidden" name="Taille avant" value="205/55 R16">
+        <input type="hidden" name="Taille arrière" value="205/55 R16">
+        <input type="hidden" name="Chauffeur (email)" id="f-email" value="">
+        <input type="hidden" name="Chauffeur (téléphone)" id="f-phone" value="">
 
-      <div class="signature">
-        <div class="sign-head">
-          <span class="section-label" style="margin-bottom:0">Signature du chauffeur</span>
-          <span class="sign-clear" id="sign-clear">Effacer</span>
+        <div class="section-label">Photos · 4 pneus</div>
+        <div class="photos">
+          <div class="pneu-group">
+            <div class="pneu-group-label">Avant gauche</div>
+            <div class="photos-row">
+              <label class="photo-zone"><input type="file" name="Avant gauche - pneu" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Pneu</span></label>
+              <label class="photo-zone"><input type="file" name="Avant gauche - témoin" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Témoin d'usure</span></label>
+            </div>
+          </div>
+          <div class="pneu-group">
+            <div class="pneu-group-label">Avant droit</div>
+            <div class="photos-row">
+              <label class="photo-zone"><input type="file" name="Avant droit - pneu" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Pneu</span></label>
+              <label class="photo-zone"><input type="file" name="Avant droit - témoin" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Témoin d'usure</span></label>
+            </div>
+          </div>
+          <div class="pneu-group">
+            <div class="pneu-group-label">Arrière droit</div>
+            <div class="photos-row">
+              <label class="photo-zone"><input type="file" name="Arrière droit - pneu" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Pneu</span></label>
+              <label class="photo-zone"><input type="file" name="Arrière droit - témoin" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Témoin d'usure</span></label>
+            </div>
+          </div>
+          <div class="pneu-group">
+            <div class="pneu-group-label">Arrière gauche</div>
+            <div class="photos-row">
+              <label class="photo-zone"><input type="file" name="Arrière gauche - pneu" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Pneu</span></label>
+              <label class="photo-zone"><input type="file" name="Arrière gauche - témoin" accept="image/*" capture="environment" hidden><img class="photo-prev" alt=""><span class="photo-plus"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="photo-label">Témoin d'usure</span></label>
+            </div>
+          </div>
         </div>
-        <div class="sign-pad">
-          <canvas id="sign-canvas"></canvas>
-          <span class="sign-hint" id="sign-hint">Signez avec le doigt</span>
-        </div>
-      </div>
 
-      <button class="btn-primary" id="send-pneus">Valider et envoyer</button>
+        <div class="signature">
+          <div class="sign-head">
+            <span class="section-label" style="margin-bottom:0">Signature du chauffeur</span>
+            <span class="sign-clear" id="sign-clear">Effacer</span>
+          </div>
+          <div class="sign-pad">
+            <canvas id="sign-canvas"></canvas>
+            <span class="sign-hint" id="sign-hint">Signez avec le doigt</span>
+          </div>
+        </div>
+        <input type="file" name="Signature" id="sign-file" hidden>
+
+        <button class="btn-primary" type="submit" id="send-pneus">Valider et envoyer</button>
+      </form>
     </div>
 
   </div>
