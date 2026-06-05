@@ -10,9 +10,9 @@ body {
   display: flex; justify-content: center;
 }
 
-/* Colonne d'application (≤480px, centrée sur grand écran) */
+/* Application : pleine largeur (plein écran sur PC comme sur mobile) */
 .phone {
-  width: 100%; max-width: 480px;
+  width: 100%; max-width: none;
   height: 100vh; height: 100dvh;
   display: flex;
 }
@@ -31,11 +31,6 @@ body {
 .content.center { display: flex; align-items: center; justify-content: center; padding: 24px var(--pad-container); }
 .content.flush { padding-bottom: 32px; }
 
-/* Liseré latéral discret sur desktop (sépare la colonne du fond) */
-@media (min-width: 481px) {
-  body { background: #0a0a0a; }
-  .phone { border-left: 1px solid var(--border-card); border-right: 1px solid var(--border-card); }
-}
 
 /* Header de rubrique */
 .header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
