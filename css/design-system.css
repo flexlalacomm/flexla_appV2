@@ -468,15 +468,3 @@ body {
     border-right: 1px solid var(--border-card);
   }
 }
-
-/* ----------------------------------------------------------
-   18. CADRE TÉLÉPHONE — responsive
-   Desktop : maquette "device". Mobile : vraie app plein écran.
-   ---------------------------------------------------------- */
-@media (max-width: 600px) {
-  body { padding: 0 !important; background: #000 !important; }
-  .phone { width: 100% !important; max-width: 100% !important;
-    border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; }
-  .screen { height: 100vh !important; height: 100dvh !important; max-height: none !important; border-radius: 0 !important; }
-  .notch { display: none !important; }
-}

@@ -1,0 +1,14 @@
+/* Page Connexion */
+.login-container { width: 100%; display: flex; flex-direction: column; gap: 42px; }
+
+.logo-block { text-align: center; }
+.logo-block img { width: 180px; height: auto; mix-blend-mode: screen; }
+.tagline { margin-top: 10px; font-size: 13px; color: var(--text-meta); letter-spacing: .3px; }
+
+.login-form { display: flex; flex-direction: column; gap: 16px; }
+.login-form .field-wrap { margin-bottom: 0; }
+.login-form .btn-primary { margin-top: 6px; }
+
+.footer-link { text-align: center; font-size: 13px; color: var(--text-meta); }
+.footer-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.copyright { text-align: center; font-size: 11px; color: var(--text-micro); letter-spacing: .5px; }

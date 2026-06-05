@@ -1,0 +1,36 @@
+/* Page Pneumatiques (état + formulaire de demande) */
+
+/* Zones photo */
+.photos { margin-bottom: 28px; }
+.pneu-group { margin-bottom: 14px; }
+.pneu-group-label { font-size: 11px; font-weight: 600; letter-spacing: .8px;
+  text-transform: uppercase; color: var(--text-sub); margin-bottom: 8px; }
+.photos-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.photo-zone { background: var(--bg-tesla); border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-input); aspect-ratio: 4/3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  cursor: pointer; transition: border-color var(--t-micro), transform var(--t-micro) var(--ease-out-expo); }
+.photo-zone:active { border-color: var(--accent); transform: scale(.97); }
+.photo-plus { width: 26px; height: 26px; background: var(--bg-subtle); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center; }
+.photo-plus svg { width: 14px; height: 14px; stroke: var(--text-sub); fill: none; }
+.photo-label { font-size: 11px; color: var(--text-sub); letter-spacing: .3px; }
+
+/* Signature dessinable */
+.signature { margin-bottom: 24px; }
+.sign-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+.sign-clear { font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--accent); cursor: pointer; }
+.sign-clear:active { opacity: .6; }
+.sign-pad { position: relative; background: var(--bg-tesla); border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-card); height: 130px; overflow: hidden; transition: border-color var(--t-micro); }
+.sign-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.sign-hint { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; font-size: 12px; color: var(--placeholder); pointer-events: none; }
+
+.note { font-size: 12px; color: var(--text-meta); text-align: center; margin-top: 14px; line-height: 1.5; }
+.btn-primary { width: 100%; }
+
+/* Étapes (état -> formulaire) */
+.step { display: none; }
+.step.active { display: block; animation: stepIn var(--t-std) var(--ease-out-expo); }
+@keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }

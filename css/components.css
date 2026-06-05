@@ -1,0 +1,65 @@
+/* ============================================================
+   FLEXLA — COMPOSANTS partagés
+   Listes de documents, items de suivi, cartes d'infos, formulaires.
+   ============================================================ */
+
+/* Label de section */
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-meta); margin-bottom: 11px; }
+
+/* ---- Liste de documents (Mon Compte / Mon Contrat) ---- */
+.doc-list { display: flex; flex-direction: column; gap: 10px; }
+.doc-card {
+  background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: var(--radius-card); padding: 17px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; text-decoration: none; color: inherit;
+  transition: border-color var(--t-micro), transform var(--t-micro) var(--ease-out-expo);
+}
+.doc-card:active { border-color: var(--border-strong); transform: scale(.99); }
+.doc-title { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.doc-sub { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+.doc-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.doc-tag { font-size: 10px; font-weight: 600; letter-spacing: .5px; color: var(--text-sub);
+  background: var(--bg-subtle); padding: 3px 8px; border-radius: 5px; }
+.chevron { width: 7px; height: 11px; border-right: 1.5px solid var(--text-meta);
+  border-top: 1.5px solid var(--text-meta); transform: rotate(45deg); flex-shrink: 0; }
+
+/* ---- Liste d'items (Suivi du véhicule) ---- */
+.card-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+.item-card {
+  background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: var(--radius-card); padding: 16px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; text-decoration: none; color: inherit;
+  transition: border-color var(--t-micro), transform var(--t-micro) var(--ease-out-expo);
+}
+.item-card:active { border-color: var(--border-strong); transform: scale(.99); }
+.item-info { min-width: 0; }
+.item-title { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.item-sub { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+.item-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: 12px; }
+.item-meta { font-size: 12px; color: var(--text-sub); text-align: right; white-space: nowrap; }
+
+/* ---- Carte d'infos pré-remplies (grille clé/valeur) ---- */
+.info-card { background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: var(--radius-card); padding: 18px 16px; margin-bottom: 24px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 8px; }
+.info-label { font-size: 11px; color: var(--text-meta); margin-bottom: 3px; }
+.info-val { font-size: 14px; font-weight: 600; }
+.info-val.accent { font-family: var(--font-title); font-weight: 400; font-size: 18px;
+  color: var(--accent); letter-spacing: .3px; }
+.divider { height: 1px; background: var(--border-card); margin: 14px 0; }
+
+/* ---- Formulaires ---- */
+.field-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.field-label { font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-sub); }
+.err { font-size: 12px; color: var(--status-urgent); min-height: 14px; }
+
+select.input {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23555' stroke-width='2'><path d='M3 5l4 4 4-4'/></svg>");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px;
+}
+textarea.input { min-height: 130px; resize: vertical; font-family: var(--font-stack); line-height: 1.5; }

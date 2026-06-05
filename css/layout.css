@@ -1,0 +1,83 @@
+/* ============================================================
+   FLEXLA — LAYOUT
+   Coquille "device" (cadre téléphone) + chrome d'app (header, nav).
+   Partagé par toutes les pages de l'app.
+   ============================================================ */
+
+/* Fond de scène (desktop) */
+body {
+  background: #0a0a0a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* Cadre téléphone */
+.phone {
+  background: #000;
+  border: 1px solid #1f1f1f;
+  border-radius: 42px;
+  padding: 14px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .55);
+  width: 412px;
+  max-width: 100%;
+}
+.screen {
+  position: relative;
+  height: 840px;
+  max-height: calc(100vh - 80px);
+  border-radius: 30px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.notch {
+  width: 120px; height: 5px;
+  background: #1c1c1c; border-radius: 3px;
+  margin: 12px auto 2px; flex-shrink: 0;
+}
+
+/* Zone de contenu (scrollable) */
+.content { flex: 1; overflow-y: auto; padding: 26px 20px 96px; }
+.content.center { display: flex; align-items: center; justify-content: center; padding: 24px var(--pad-container); }
+.content.flush { padding-bottom: 30px; } /* pages sans nav bar */
+
+/* Header de rubrique */
+.header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.back-btn {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--bg-card); border: 1px solid var(--border-card);
+  border-radius: var(--radius-input);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform var(--t-micro) var(--ease-out-expo);
+}
+.back-btn:active { transform: scale(.92); }
+.back-btn svg { width: 17px; height: 17px; stroke: var(--text-main); fill: none; }
+.header-title { font-family: var(--font-title); font-size: 26px; font-weight: 400; letter-spacing: .3px; }
+.intro { font-size: 13px; color: var(--text-meta); line-height: 1.5; margin: 14px 0 24px; }
+
+/* Barre de navigation (ancrée dans le cadre) */
+.navbar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--bg-navbar); border-top: 1px solid var(--border-card);
+  padding: 10px 0 20px;
+  display: flex; justify-content: space-around; align-items: center;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 0 4px; }
+.nav-item svg { width: 21px; height: 21px; stroke: var(--placeholder); fill: none; }
+.nav-item span { font-size: 9px; letter-spacing: .3px; color: var(--text-disabled); }
+.nav-item.active svg { stroke: var(--accent); }
+.nav-item.active span { color: var(--accent); }
+
+/* ------------------------------------------------------------
+   Responsive : desktop = "device", mobile = vraie app plein écran
+   ------------------------------------------------------------ */
+@media (max-width: 600px) {
+  body { padding: 0; background: #000; }
+  .phone { width: 100%; max-width: 100%; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+  .screen { height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .notch { display: none; }
+}

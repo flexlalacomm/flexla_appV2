@@ -1,0 +1,23 @@
+/* Page Aperçu — galerie des maquettes (vue desktop, pas de cadre device) */
+body { background: #0a0a0a; min-height: 100vh; padding: 56px 32px 80px; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+
+.head { margin-bottom: 48px; }
+.head .brand { font-family: var(--font-logo); font-weight: 900; font-size: 28px; color: var(--accent); letter-spacing: -.5px; }
+.head h1 { font-family: var(--font-title); font-size: 40px; font-weight: 400; letter-spacing: .3px; margin-top: 10px; }
+.head p { color: var(--text-sub); font-size: 14px; margin-top: 10px; max-width: 560px; line-height: 1.5; }
+.head .hint { color: var(--text-meta); font-size: 12px; margin-top: 14px; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
+.card { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  transition: transform var(--t-fast) var(--ease-out-expo); }
+.card:hover { transform: translateY(-4px); }
+.stage { width: 253px; height: 528px; overflow: hidden; border-radius: 30px;
+  border: 1px solid var(--border-card); position: relative; background: #000;
+  transition: border-color var(--t-fast) var(--ease-out-expo); }
+.card:hover .stage { border-color: var(--accent); }
+.stage iframe { width: 460px; height: 960px; border: 0; transform: scale(.55); transform-origin: top left; pointer-events: none; }
+.label { text-align: center; }
+.label .t { font-size: 15px; font-weight: 600; }
+.label .s { font-size: 11px; color: var(--text-meta); letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+.label .s.on { color: var(--accent); }

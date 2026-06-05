@@ -1,0 +1,10 @@
+/* Page Suivi du véhicule — bandeau véhicule */
+.veh-strip { display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-card);
+  padding: 14px 16px; margin-bottom: 28px; }
+.veh-strip .m { font-size: 15px; font-weight: 600; }
+.veh-strip .p { font-size: 12px; color: var(--text-sub); margin-top: 3px; letter-spacing: .3px; }
+.veh-strip .km { text-align: right; }
+.veh-strip .km b { font-family: var(--font-title); font-size: 22px; color: var(--accent); line-height: 1; }
+.veh-strip .km span { display: block; font-size: 10px; color: var(--text-meta);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
